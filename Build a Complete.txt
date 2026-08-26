@@ -1,0 +1,1018 @@
+# MASTER PROMPT — Build a Complete Full-Stack AI Cancer Detection System
+
+I have a workspace containing four independent machine learning repositories:
+
+```text
+SIH/
+│
+├── lung_model_optimized/
+│
+├── models_brain_final/
+│
+├── kidney_models/
+│
+└── datasetbusi/
+```
+
+The repositories are:
+
+1. `lung_model_optimized`
+   Lung cancer detection model.
+
+2. `models_brain_final`
+   Brain cancer / brain tumor detection models.
+
+3. `kidney_models`
+   Kidney cancer detection, segmentation, and/or classification models.
+
+4. `datasetbusi`
+   Breast ultrasound cancer detection models.
+
+I currently do **not** have an existing frontend or backend application.
+
+Your task is to create a completely new, modern, full-stack web application that integrates all four repositories into a single unified AI-powered cancer detection platform.
+
+---
+
+# 1. FIRST RULE — ANALYZE BEFORE CODING
+
+Before creating the frontend or backend, thoroughly inspect all four repositories.
+
+For each repository, identify:
+
+* The trained model file(s)
+* Model architecture
+* Framework used
+* Required Python version
+* Required libraries
+* Existing prediction/inference scripts
+* Input file format
+* Required image dimensions
+* Image preprocessing steps
+* Normalization
+* Feature extraction process
+* Feature selection process
+* Class labels
+* Output format
+* Confidence calculation
+* Whether segmentation is supported
+* Whether classification is supported
+* Whether explainability or visualization is supported
+
+Do not guess these details.
+
+Do not invent preprocessing.
+
+Do not create replacement ML models.
+
+Use the actual inference pipeline required by each trained model.
+
+Before major implementation, provide a short analysis such as:
+
+```text
+MODEL ANALYSIS
+
+1. Lung Model
+Model:
+Framework:
+Input:
+Preprocessing:
+Classes:
+Prediction Output:
+Inference File:
+
+2. Brain Model
+...
+
+3. Kidney Model
+...
+
+4. Breast Model
+...
+```
+
+Only after understanding the repositories should you implement the application.
+
+---
+
+# 2. PRIMARY GOAL
+
+Create a unified web application called:
+
+# AI Cancer Detection Platform
+
+The platform should allow users to select one of four cancer detection modules:
+
+```text
+┌─────────────────────┐
+│ 🫁 Lung Analysis    │
+└─────────────────────┘
+
+┌─────────────────────┐
+│ 🧠 Brain Analysis   │
+└─────────────────────┘
+
+┌─────────────────────┐
+│ 🩺 Kidney Analysis  │
+└─────────────────────┘
+
+┌─────────────────────┐
+│ 🎗 Breast Analysis  │
+└─────────────────────┘
+```
+
+The user should be able to:
+
+1. Open the application.
+2. View the dashboard.
+3. Select a cancer type.
+4. Enter patient details.
+5. Upload the required medical image or scan.
+6. Validate the uploaded file.
+7. Send the file to the backend.
+8. Automatically select the correct ML model.
+9. Apply the exact preprocessing required by that model.
+10. Run the actual trained model.
+11. Display the real prediction.
+12. Display confidence scores if the model produces them.
+13. Display segmentation or visualization results if supported.
+14. Save the diagnosis result.
+15. View previous diagnosis history.
+16. Download or generate a medical analysis report.
+
+---
+
+# 3. SYSTEM ARCHITECTURE
+
+Create the system using the following architecture:
+
+```text
+                    ┌────────────────────┐
+                    │     FRONTEND       │
+                    │                    │
+                    │ React / Next.js    │
+                    │ Modern Medical UI  │
+                    └─────────┬──────────┘
+                              │
+                              │ REST API
+                              ▼
+                    ┌────────────────────┐
+                    │      BACKEND       │
+                    │                    │
+                    │ FastAPI Preferred  │
+                    │ or Django API      │
+                    └─────────┬──────────┘
+                              │
+                    ┌─────────▼──────────┐
+                    │   MODEL ROUTER     │
+                    │                    │
+                    │ Select Model Based │
+                    │ on Cancer Type     │
+                    └───┬─────┬─────┬────┘
+                        │     │     │
+              ┌─────────▼┐ ┌──▼────┐ │
+              │  Lung    │ │ Brain │ │
+              │ Service  │ │Service│ │
+              └──────────┘ └───────┘ │
+                              │       │
+                         ┌────▼───┐ ┌─▼──────┐
+                         │Kidney  │ │Breast  │
+                         │Service │ │Service │
+                         └────────┘ └────────┘
+```
+
+The frontend must never directly access the ML model.
+
+The complete flow should be:
+
+```text
+User
+ ↓
+Frontend
+ ↓
+Backend API
+ ↓
+Model Router
+ ↓
+Correct ML Model
+ ↓
+Prediction
+ ↓
+Backend
+ ↓
+Frontend Result Page
+```
+
+---
+
+# 4. RECOMMENDED TECHNOLOGY STACK
+
+Use:
+
+## Frontend
+
+* React
+* Vite or Next.js
+* Tailwind CSS
+* Modern component-based architecture
+* Responsive design
+
+## Backend
+
+Prefer:
+
+* FastAPI
+* Python
+* Pydantic for request/response validation
+
+## Database
+
+Use one of:
+
+* SQLite for initial development
+* PostgreSQL for production-ready configuration
+
+## ML Frameworks
+
+Use whatever the existing repositories require, such as:
+
+* PyTorch
+* Scikit-learn
+* TensorFlow/Keras
+* NumPy
+* OpenCV
+* Joblib
+
+Do not force all models into one ML framework.
+
+Each model must preserve its original framework and inference logic.
+
+---
+
+# 5. CREATE A CLEAN PROJECT STRUCTURE
+
+Create a new main application:
+
+```text
+SIH/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   └── utils/
+│   │
+│   └── package.json
+│
+├── backend/
+│   ├── app/
+│   │
+│   ├── api/
+│   │   ├── routes/
+│   │   │   ├── health.py
+│   │   │   ├── diagnosis.py
+│   │   │   ├── patients.py
+│   │   │   └── history.py
+│   │
+│   ├── models/
+│   │   ├── patient.py
+│   │   └── diagnosis.py
+│   │
+│   ├── services/
+│   │   ├── model_router.py
+│   │   ├── lung_service.py
+│   │   ├── brain_service.py
+│   │   ├── kidney_service.py
+│   │   └── breast_service.py
+│   │
+│   ├── preprocessing/
+│   │   ├── lung_preprocessing.py
+│   │   ├── brain_preprocessing.py
+│   │   ├── kidney_preprocessing.py
+│   │   └── breast_preprocessing.py
+│   │
+│   ├── schemas/
+│   │
+│   ├── database/
+│   │
+│   ├── utils/
+│   │
+│   └── main.py
+│
+├── lung_model_optimized/
+│
+├── models_brain_final/
+│
+├── kidney_models/
+│
+└── datasetbusi/
+```
+
+Do not unnecessarily move or modify the original repositories.
+
+The backend should import or reference their trained models safely.
+
+---
+
+# 6. MODEL ROUTER
+
+Create a central model router.
+
+Example concept:
+
+```python
+def predict(cancer_type, uploaded_file):
+
+    if cancer_type == "lung":
+        return lung_service.predict(uploaded_file)
+
+    elif cancer_type == "brain":
+        return brain_service.predict(uploaded_file)
+
+    elif cancer_type == "kidney":
+        return kidney_service.predict(uploaded_file)
+
+    elif cancer_type == "breast":
+        return breast_service.predict(uploaded_file)
+
+    else:
+        raise InvalidCancerTypeError()
+```
+
+The frontend only needs to send:
+
+```text
+cancer_type
++
+patient information
++
+medical scan
+```
+
+The backend should automatically use the correct model.
+
+---
+
+# 7. LUNG MODEL INTEGRATION
+
+Inspect:
+
+```text
+lung_model_optimized/
+```
+
+Especially inspect the existing prediction/inference scripts.
+
+Find the exact existing prediction pipeline.
+
+Use the original:
+
+* Model loading
+* Image preprocessing
+* Resize dimensions
+* Normalization
+* Tensor conversion
+* Device selection
+* Class mapping
+* Prediction logic
+
+Refactor the existing inference logic into:
+
+```text
+backend/app/services/lung_service.py
+```
+
+without changing how the trained model behaves.
+
+The API should use the actual model output.
+
+Example response:
+
+```json
+{
+  "success": true,
+  "cancer_type": "lung",
+  "prediction": "ACTUAL_MODEL_CLASS",
+  "confidence": 0.93,
+  "model_used": "EfficientNet-B0"
+}
+```
+
+Do not hardcode the prediction or confidence.
+
+---
+
+# 8. BRAIN MODEL INTEGRATION
+
+Inspect:
+
+```text
+models_brain_final/
+```
+
+Identify:
+
+* ResNet model inference
+* Random Forest/BQPhy inference if applicable
+* Required features
+* `.npy` feature arrays
+* Image preprocessing
+* Feature extraction pipeline
+* Class labels
+
+Create:
+
+```text
+brain_service.py
+brain_preprocessing.py
+```
+
+The backend must reproduce the original inference pipeline correctly.
+
+If the ResNet model and BQPhy model are both required for the final prediction, inspect how they are combined.
+
+Do not assume an ensemble strategy unless the repository actually implements one.
+
+---
+
+# 9. KIDNEY MODEL INTEGRATION
+
+Inspect:
+
+```text
+kidney_models/
+```
+
+Identify exactly how to use:
+
+* 3D UNet model
+* SVM/BQPhy model
+* Configuration file
+* Required input format
+* 3D scan preprocessing
+* Segmentation pipeline
+* Classification pipeline
+
+If the 3D UNet requires medical image formats such as NIfTI or another specific format, the frontend must support the correct format.
+
+Do not convert the model into a simple PNG/JPG classifier unless the existing repository supports that.
+
+If segmentation is supported:
+
+1. Process the scan.
+2. Generate segmentation output.
+3. Save the visualization.
+4. Return its URL to the frontend.
+
+---
+
+# 10. BREAST MODEL INTEGRATION
+
+Inspect:
+
+```text
+datasetbusi/
+```
+
+Identify the complete deployment pipeline.
+
+The model may include:
+
+* Joblib classifier
+* StandardScaler
+* RFE
+* RFECV
+* SelectKBest
+* Feature arrays
+* Class mappings
+
+The inference pipeline must follow the exact order used during training/deployment.
+
+For example, if required:
+
+```text
+Image
+ ↓
+Feature Extraction
+ ↓
+Feature Selection
+ ↓
+Scaling
+ ↓
+Classifier
+ ↓
+Prediction
+```
+
+Do not skip feature extraction.
+
+Do not feed raw images directly into a classical ML model unless the repository's actual inference code does that.
+
+---
+
+# 11. API DESIGN
+
+Create the following APIs.
+
+## Health
+
+```text
+GET /api/health
+```
+
+Response:
+
+```json
+{
+  "status": "healthy",
+  "models": {
+    "lung": true,
+    "brain": true,
+    "kidney": true,
+    "breast": true
+  }
+}
+```
+
+A model should only be marked available if it actually loaded successfully.
+
+---
+
+## Prediction
+
+```text
+POST /api/diagnosis/predict
+```
+
+Use:
+
+```text
+multipart/form-data
+```
+
+Fields:
+
+```text
+cancer_type
+patient_name
+patient_age
+patient_gender
+medical_scan
+```
+
+The response must have a consistent format:
+
+```json
+{
+  "success": true,
+  "diagnosis_id": "generated-id",
+  "cancer_type": "brain",
+  "prediction": "actual prediction",
+  "confidence": 0.94,
+  "model_used": "actual model name",
+  "details": {},
+  "visualization_url": null,
+  "timestamp": "timestamp"
+}
+```
+
+If a model does not provide confidence:
+
+```json
+"confidence": null
+```
+
+Never generate fake confidence values.
+
+---
+
+# 12. FRONTEND DESIGN
+
+Create a modern, premium, professional medical AI dashboard.
+
+The design should feel like a real healthcare technology platform.
+
+Use:
+
+* Clean medical layout
+* Professional typography
+* Modern cards
+* Clear hierarchy
+* Responsive design
+* Smooth but minimal animations
+* Accessible forms
+* Clear loading states
+* Proper error messages
+
+Avoid:
+
+* Generic beginner UI
+* Excessive gradients
+* Too many animations
+* Overcrowded pages
+* Fake statistics
+
+---
+
+# 13. MAIN PAGES
+
+Create the following pages.
+
+## Landing / Home
+
+Introduce the platform and the four AI diagnosis modules.
+
+---
+
+## Dashboard
+
+Display:
+
+* Total diagnoses
+* Total patients
+* Recent analyses
+* Cancer type distribution
+* Recent activity
+
+If there is no real data yet, show empty states rather than fake statistics.
+
+---
+
+## New Diagnosis
+
+Show four large selection cards:
+
+```text
+🫁 Lung Cancer Analysis
+
+🧠 Brain Cancer Analysis
+
+🩺 Kidney Cancer Analysis
+
+🎗 Breast Cancer Analysis
+```
+
+After selection:
+
+```text
+Patient Details
+────────────────
+
+Name
+Age
+Gender
+Patient ID
+
+Upload Medical Scan
+────────────────
+
+Drag and Drop
+
+Supported Formats:
+[ Dynamically determined from selected model ]
+
+Selected AI Model:
+[ Actual model name ]
+
+[ Analyze Scan ]
+```
+
+---
+
+# 14. ANALYSIS PROCESS UI
+
+When the user clicks:
+
+```text
+Analyze Scan
+```
+
+Show a proper processing state.
+
+Example:
+
+```text
+Uploading Scan
+      ↓
+Validating Input
+      ↓
+Preparing Medical Image
+      ↓
+Running AI Model
+      ↓
+Generating Result
+```
+
+Do not fake progress percentages.
+
+Use an indeterminate progress indicator unless actual progress information is available.
+
+---
+
+# 15. RESULTS PAGE
+
+Create a detailed results page.
+
+Example:
+
+```text
+AI DIAGNOSIS RESULT
+
+Patient Information
+────────────────────────
+
+Cancer Type:
+Brain Cancer
+
+AI Model:
+ResNet-50
+
+Prediction
+────────────────────────
+
+[ ACTUAL MODEL RESULT ]
+
+Confidence
+94%
+
+Visualization
+────────────────────────
+
+[ Actual model-generated visualization ]
+
+Actions:
+
+[ Download Report ]
+
+[ Save Result ]
+
+[ New Analysis ]
+```
+
+The exact labels must come from the actual model's supported output classes.
+
+Do not use labels such as "Cancer Detected" unless the model actually predicts that class.
+
+---
+
+# 16. DATABASE
+
+Create database tables/models for:
+
+## Patient
+
+```text
+id
+name
+age
+gender
+created_at
+```
+
+## Diagnosis
+
+```text
+id
+patient_id
+cancer_type
+uploaded_file
+prediction
+confidence
+model_used
+visualization_path
+created_at
+status
+```
+
+Every prediction should be linked to a patient and stored for history.
+
+---
+
+# 17. DIAGNOSIS HISTORY
+
+Create a history page where users can view:
+
+```text
+Date
+Patient
+Cancer Type
+Prediction
+Model
+Status
+```
+
+Allow filtering by:
+
+* Cancer type
+* Date
+* Patient
+
+Clicking a record should open the complete result.
+
+---
+
+# 18. ERROR HANDLING
+
+Handle:
+
+* Invalid cancer type
+* Unsupported file type
+* Empty file
+* Corrupted image
+* Corrupted medical scan
+* Model loading failure
+* Missing model files
+* Missing dependencies
+* Prediction failure
+* Database errors
+
+Return user-friendly messages.
+
+Example:
+
+```text
+This file format is not supported by the Kidney model.
+
+The Brain AI model could not process this scan.
+
+The Lung model is currently unavailable because its required model file could not be loaded.
+```
+
+Do not expose stack traces to the frontend.
+
+Log technical errors on the backend.
+
+---
+
+# 19. CRITICAL ACCURACY REQUIREMENTS
+
+This is extremely important.
+
+The application must prioritize **correct integration of the existing models**.
+
+For every model:
+
+1. Use the actual trained weights.
+2. Use the actual model architecture.
+3. Use the exact preprocessing used during training or provided deployment inference.
+4. Use the correct class mapping.
+5. Use the correct feature extraction process.
+6. Use feature selection models in the correct order.
+7. Use scalers correctly.
+8. Use the correct tensor/image dimensions.
+9. Set models to evaluation mode where required.
+10. Use `torch.no_grad()` where appropriate.
+11. Never return a prediction without actually running the model.
+12. Never use random, placeholder, or dummy predictions.
+13. Never hardcode confidence values.
+14. Never silently fall back to a fake result if model loading fails.
+
+If an existing repository does not contain enough information to reproduce inference correctly:
+
+* Stop and identify what is missing.
+* Explain which file, preprocessing code, dependency, or model definition is required.
+* Do not invent the missing pipeline.
+
+The web application can only be as accurate as the trained models and their original preprocessing pipelines. The goal is to ensure the deployed application reproduces those existing pipelines as faithfully as possible; do not claim or guarantee medical diagnostic accuracy beyond the models' validated performance.
+
+---
+
+# 20. IMPLEMENTATION PROCESS
+
+Work step by step.
+
+## STEP 1 — Repository Analysis
+
+Analyze all four repositories and report:
+
+```text
+Repository
+Model File
+Framework
+Inference Script
+Input Type
+Preprocessing
+Output Classes
+Integration Difficulty
+Missing Components
+```
+
+## STEP 2 — Architecture Plan
+
+Show:
+
+* Final folder structure
+* Backend architecture
+* API design
+* Model routing strategy
+* Database design
+* Frontend page structure
+
+## STEP 3 — Backend
+
+Implement and test each model separately:
+
+```text
+Lung
+→ Load Model
+→ Test Prediction
+
+Brain
+→ Load Model
+→ Test Prediction
+
+Kidney
+→ Load Model
+→ Test Prediction
+
+Breast
+→ Load Model
+→ Test Prediction
+```
+
+Do not proceed with the unified router until each available model inference pipeline has been individually verified.
+
+## STEP 4 — Unified API
+
+Connect all verified models to:
+
+```text
+POST /api/diagnosis/predict
+```
+
+## STEP 5 — Database
+
+Implement patient and diagnosis storage.
+
+## STEP 6 — Frontend
+
+Build the dashboard and diagnosis workflow.
+
+## STEP 7 — Integration Testing
+
+Test:
+
+```text
+Frontend
+↓
+API
+↓
+Correct Model Router
+↓
+Correct Preprocessing
+↓
+Actual ML Model
+↓
+Actual Prediction
+↓
+Database Storage
+↓
+Frontend Results
+```
+
+---
+
+# FINAL EXPECTATION
+
+Create a complete working application that integrates these four independent repositories into one platform:
+
+```text
+                 AI CANCER DETECTION PLATFORM
+
+                           USER
+                            │
+                            ▼
+                     MODERN FRONTEND
+                            │
+                            ▼
+                       FASTAPI BACKEND
+                            │
+                            ▼
+                       MODEL ROUTER
+             ┌──────────────┼──────────────┐
+             │              │              │
+             ▼              ▼              ▼
+           LUNG           BRAIN          KIDNEY
+           MODEL          MODEL          MODEL
+             │              │              │
+             └──────────────┼──────────────┘
+                            │
+                            ▼
+                        BREAST MODEL
+                            │
+                            ▼
+                     ACTUAL AI RESULT
+                            │
+                            ▼
+                    DATABASE + HISTORY
+                            │
+                            ▼
+                       RESULTS UI
+```
+
+The final system must be clean, modular, responsive, and based entirely on the actual capabilities of the four existing repositories.
+
+**Start by analyzing the repositories first. Do not begin with dummy frontend code or placeholder prediction logic.**
