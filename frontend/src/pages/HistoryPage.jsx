@@ -33,6 +33,7 @@ export default function HistoryPage({ onViewDiagnosis }) {
       case 'brain': return '#8b5cf6';
       case 'kidney': return '#10b981';
       case 'breast': return '#ec4899';
+      case 'liver': return '#f59e0b';
       default: return '#3b82f6';
     }
   };
@@ -91,6 +92,7 @@ export default function HistoryPage({ onViewDiagnosis }) {
             <option value="brain">Brain MRI</option>
             <option value="kidney">Kidney CT</option>
             <option value="breast">Breast Ultrasound</option>
+            <option value="liver">Liver CT</option>
           </select>
         </div>
       </div>

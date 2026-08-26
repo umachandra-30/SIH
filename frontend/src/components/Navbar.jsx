@@ -120,7 +120,7 @@ export default function Navbar({ activePage, setActivePage }) {
             boxShadow: health?.status === 'healthy' ? '0 0 8px #10b981' : '0 0 8px #ef4444'
           }} />
           <Cpu size={14} />
-          {activeModelsCount}/4 AI Models Ready
+          {activeModelsCount}/5 AI Models Ready
         </div>
 
         <button 

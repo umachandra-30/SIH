@@ -46,12 +46,23 @@ export default function LandingPage({ onSelectModule }) {
       classes: ['Benign', 'Malignant'],
       input: 'Breast Ultrasound Scan',
       desc: 'Contrast-enhanced feature extraction and neural network classifier for ultrasound tissue profiling.'
+    },
+    {
+      id: 'liver',
+      title: 'Liver CT Engine',
+      subtitle: 'Hepatic Tumor & Lesion Profiling',
+      icon: Activity,
+      color: '#f59e0b',
+      model: '2D U-Net Volumetric Segmentor',
+      classes: ['Background', 'Liver', 'Tumor'],
+      input: 'Abdominal CT / Image Scan',
+      desc: 'High-resolution UNet segmentation for liver parenchyma boundaries and hepatic tumor detection.'
     }
   ];
 
   const stats = [
-    { label: 'Neural Pipelines Active', value: '4 ML Engines', icon: Cpu, color: '#38bdf8' },
-    { label: 'Volumetric Segmentation', value: '3D U-Net Architecture', icon: Layers, color: '#10b981' },
+    { label: 'Neural Pipelines Active', value: '5 ML Engines', icon: Cpu, color: '#38bdf8' },
+    { label: 'Volumetric Segmentation', value: '2D/3D U-Net Architectures', icon: Layers, color: '#10b981' },
     { label: 'Supported Scans', value: 'DICOM • NIfTI • PNG', icon: Shield, color: '#8b5cf6' },
     { label: 'Inference Latency', value: '< 1.2s Real-Time', icon: Zap, color: '#f59e0b' },
   ];

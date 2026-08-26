@@ -4,7 +4,7 @@ import { CheckCircle, AlertTriangle, Download, ArrowLeft, Cpu, User, Layers } fr
 export default function ResultsPage({ diagnosis, onNewAnalysis, onBackToHistory }) {
   if (!diagnosis) return null;
 
-  const isMalignant = ['malignant', 'glioma', 'meningioma', 'pituitary'].includes(diagnosis.prediction.toLowerCase());
+  const isMalignant = ['malignant', 'glioma', 'meningioma', 'pituitary', 'cancer detected'].includes(diagnosis.prediction.toLowerCase());
   const statusColor = isMalignant ? '#ef4444' : '#10b981';
 
   const downloadJSONReport = () => {

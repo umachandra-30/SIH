@@ -10,6 +10,7 @@ LUNG_MODEL_DIR = PROJECT_ROOT / "lung_model_optimized"
 BRAIN_MODEL_DIR = PROJECT_ROOT / "models_brain_final" / "brain"
 KIDNEY_MODEL_DIR = PROJECT_ROOT / "kidney_models"
 BREAST_MODEL_DIR = PROJECT_ROOT / "datasetbusi" / "QuantumScan_Model"
+LIVER_MODEL_DIR = PROJECT_ROOT / "sih_liver"
 
 # Model paths
 LUNG_MODEL_PATH = LUNG_MODEL_DIR / "models" / "lung_efficientnet_finetuned" / "efficientnet_b0_finetuned_best.pt"
@@ -27,6 +28,8 @@ BREAST_MODEL_PATH = BREAST_MODEL_DIR / "models" / "quantumscan_final_model.jobli
 BREAST_SCALER_PATH = BREAST_MODEL_DIR / "models" / "standard_scaler.joblib"
 BREAST_RFE_PATH = BREAST_MODEL_DIR / "models" / "rfe.joblib"
 BREAST_RFE_INDICES_PATH = BREAST_MODEL_DIR / "deployment" / "final_rfe_indices.npy"
+
+LIVER_MODEL_PATH = LIVER_MODEL_DIR / "liver_unet_tumor_best.pt"
 
 # Storage paths
 UPLOADS_DIR = PROJECT_ROOT / "uploads"

@@ -17,7 +17,7 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="AI Cancer Detection Platform API",
-    description="Unified API integrating Lung, Brain, Kidney, and Breast Cancer AI detection models.",
+    description="Unified API integrating Lung, Brain, Kidney, Breast, and Liver Cancer AI detection models.",
     version="1.0.0"
 )
 

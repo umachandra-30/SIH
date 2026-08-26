@@ -18,6 +18,51 @@ Upon launching:
 
 ---
 
+## 🌐 Port Forwarding & Network Access Guide
+
+This platform uses two main ports:
+- **`5173`**: React Vite Frontend Web Interface
+- **`8000`**: FastAPI Backend REST API Engine
+
+### Method 1: Local Network (LAN) Sharing (`0.0.0.0`)
+To allow other computers/mobiles on your local Wi-Fi network to access the platform:
+
+1. **Backend**: Bind to `0.0.0.0`
+   ```bash
+   cd backend
+   uvicorn app.main:app --host 0.0.0.0 --port 8000
+   ```
+2. **Frontend**: Bind to `0.0.0.0`
+   ```bash
+   cd frontend
+   npx vite --host 0.0.0.0 --port 5173
+   ```
+   *Access via `http://<your-local-ip>:5173` on any device on your local network.*
+
+### Method 2: IDE / VS Code Built-in Port Forwarding
+1. Open the **Ports** tab at the bottom panel in your IDE (next to Terminal).
+2. Click **Forward a Port**.
+3. Type `5173` (Frontend) or `8000` (Backend).
+4. Right-click the forwarded port to change visibility from **Private** to **Public** to generate an HTTPS preview link.
+
+### Method 3: Public Tunnel via `ngrok`
+To share an external public HTTPS link over the internet:
+```bash
+# Terminal 1: Forward Frontend
+npx ngrok http 5173
+
+# Terminal 2: Forward Backend API
+npx ngrok http 8000
+```
+
+### Method 4: Remote SSH Tunneling
+If running on a remote cloud server/GPU node:
+```bash
+ssh -L 5173:localhost:5173 -L 8000:localhost:8000 user@remote-server-ip
+```
+
+---
+
 ## 🛠️ Prerequisites
 
 Ensure the following tools are installed on your environment:

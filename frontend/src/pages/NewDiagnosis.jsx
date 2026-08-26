@@ -19,7 +19,8 @@ export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisCo
     { id: 'lung', title: 'Lung CT Scan Engine', icon: Activity, color: '#06b6d4', format: '.png, .jpg, .jpeg, .dcm', engine: 'Deep CNN' },
     { id: 'brain', title: 'Brain MRI Diagnostic', icon: Brain, color: '#8b5cf6', format: '.jpg, .png, .jpeg', engine: 'Hybrid ResNet' },
     { id: 'kidney', title: 'Kidney CT Engine', icon: Heart, color: '#10b981', format: '.png, .jpg, .nii, .dcm', engine: '3D Volumetric U-Net' },
-    { id: 'breast', title: 'Breast Ultrasound Engine', icon: Stethoscope, color: '#ec4899', format: '.png, .jpg, .bmp', engine: 'Enhanced ResNet' }
+    { id: 'breast', title: 'Breast Ultrasound Engine', icon: Stethoscope, color: '#ec4899', format: '.png, .jpg, .bmp', engine: 'Enhanced ResNet' },
+    { id: 'liver', title: 'Liver CT Engine', icon: Activity, color: '#f59e0b', format: '.png, .jpg, .jpeg, .nii, .dcm', engine: '2D U-Net Segmentor' }
   ];
 
   const currentModule = cancerModules.find(m => m.id === cancerType) || cancerModules[0];
@@ -118,7 +119,7 @@ export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisCo
       </div>
 
       {/* Module Selection Tabs */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.85rem', marginBottom: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.85rem', marginBottom: '2rem' }}>
         {cancerModules.map((mod) => {
           const IconC = mod.icon;
           const isSelected = cancerType === mod.id;

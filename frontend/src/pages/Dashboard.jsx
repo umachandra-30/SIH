@@ -34,6 +34,7 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
     brain: history.filter(h => h.cancer_type === 'brain').length,
     kidney: history.filter(h => h.cancer_type === 'kidney').length,
     breast: history.filter(h => h.cancer_type === 'breast').length,
+    liver: history.filter(h => h.cancer_type === 'liver').length,
   };
 
   const getModuleColor = (type) => {
@@ -42,6 +43,7 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
       case 'brain': return '#8b5cf6';
       case 'kidney': return '#10b981';
       case 'breast': return '#ec4899';
+      case 'liver': return '#f59e0b';
       default: return '#3b82f6';
     }
   };
@@ -71,7 +73,7 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
           </div>
           <div style={{ fontSize: '2.25rem', fontWeight: 800 }}>{totalDiagnoses}</div>
           <div style={{ fontSize: '0.75rem', color: '#34d399', marginTop: '0.25rem' }}>
-            All 4 AI models active
+            All 5 AI models active
           </div>
         </div>
 
@@ -99,24 +101,25 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
 
         <div className="glass-panel" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600 }}>BRAIN MRI EVALS</span>
-            <Brain size={20} color="#8b5cf6" />
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600 }}>LIVER CT EVALS</span>
+            <Activity size={20} color="#f59e0b" />
           </div>
-          <div style={{ fontSize: '2.25rem', fontWeight: 800 }}>{countByCancer.brain}</div>
+          <div style={{ fontSize: '2.25rem', fontWeight: 800 }}>{countByCancer.liver}</div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-            Hybrid ResNet Engine
+            U-Net Volumetric Engine
           </div>
         </div>
       </div>
 
       {/* Quick Launch Cards */}
       <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem' }}>Launch Cancer Diagnostic Module</h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
         {[
           { id: 'lung', name: 'Lung CT Scan', icon: Activity, color: '#06b6d4', desc: 'Pulmonary nodule detection' },
           { id: 'brain', name: 'Brain MRI Scan', icon: Brain, color: '#8b5cf6', desc: 'Multi-class tumor classification' },
           { id: 'kidney', name: 'Kidney CT Scan', icon: Heart, color: '#10b981', desc: '3D U-Net ROI segmentation' },
-          { id: 'breast', name: 'Breast Ultrasound', icon: Stethoscope, color: '#ec4899', desc: 'Ultrasound lesion profiling' }
+          { id: 'breast', name: 'Breast Ultrasound', icon: Stethoscope, color: '#ec4899', desc: 'Ultrasound lesion profiling' },
+          { id: 'liver', name: 'Liver CT Scan', icon: Activity, color: '#f59e0b', desc: 'U-Net hepatic lesion profiling' }
         ].map((mod) => {
           const IconC = mod.icon;
           return (

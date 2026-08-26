@@ -2,7 +2,8 @@ from app.services import (
     lung_service,
     brain_service,
     kidney_service,
-    breast_service
+    breast_service,
+    liver_service
 )
 
 
@@ -20,6 +21,7 @@ def check_models_availability():
         "brain": brain_service.is_available(),
         "kidney": kidney_service.is_available(),
         "breast": breast_service.is_available(),
+        "liver": liver_service.is_available(),
     }
 
 
@@ -46,8 +48,13 @@ def predict(cancer_type: str, image_path: str):
             raise ModelUnavailableError("The Breast model is currently unavailable.")
         res = breast_service.predict_breast(image_path)
 
+    elif cancer_type_clean == "liver":
+        if not liver_service.is_available():
+            raise ModelUnavailableError("The Liver U-Net model is currently unavailable because required model weights were not found.")
+        res = liver_service.predict_liver(image_path)
+
     else:
-        raise InvalidCancerTypeError(f"Unsupported cancer type: '{cancer_type}'. Expected one of: lung, brain, kidney, breast.")
+        raise InvalidCancerTypeError(f"Unsupported cancer type: '{cancer_type}'. Expected one of: lung, brain, kidney, breast, liver.")
 
     return res
 
